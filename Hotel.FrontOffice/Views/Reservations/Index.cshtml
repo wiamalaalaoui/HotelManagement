@@ -1,0 +1,190 @@
+﻿@model List<Hotel.FrontOffice.Models.ReservationViewModel>
+
+@{
+    ViewData["Title"] = "Mes réservations";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 style="color:#123D32;font-weight:bold;">
+            Mes réservations
+        </h1>
+
+        <p class="text-muted">
+            Consultez et gérez vos réservations.
+        </p>
+
+        <hr style="width:60px;margin:auto;
+        border:2px solid #C6A66B;">
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Vous n'avez aucune réservation.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                var reservation = item.Reservation;
+
+                var image = string.IsNullOrWhiteSpace(item.ImageUrl)
+                    ? "/images/simple.jpg"
+                    : item.ImageUrl;
+
+                var couleur = reservation.Statut switch
+                {
+                    "Confirmée" => "bg-success",
+                    "Annulée" => "bg-danger",
+                    _ => "bg-warning text-dark"
+                };
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <img src="@image"
+                             class="card-img-top"
+                             alt="@item.TypeChambre"
+                             style="height:220px;object-fit:cover;">
+
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                                <h5 style="color:#123D32;">
+                                    @item.TypeChambre
+                                </h5>
+
+                                <span class="badge @couleur">
+                                    @reservation.Statut
+                                </span>
+
+                            </div>
+
+                            <p>
+                                <strong>Référence :</strong>
+                                @reservation.Reference
+                            </p>
+
+                            <p>
+                                <strong>Chambre :</strong>
+                                @item.NumeroChambre
+                            </p>
+
+                            <p>
+                                <strong>Date de réservation :</strong>
+                                @reservation.DateReservation.ToString("dd/MM/yyyy")
+                            </p>
+
+                            <hr>
+
+                            <p>
+                                <strong>Date d'arrivée :</strong>
+                                @reservation.DateArrivee.ToString("dd/MM/yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Date de départ :</strong>
+                                @reservation.DateDepart.ToString("dd/MM/yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Nombre de nuits :</strong>
+                                @item.NombreNuits
+                            </p>
+
+                            <p>
+                                <strong>Nombre de personnes :</strong>
+                                @reservation.NombrePersonnes
+                            </p>
+
+                            <hr>
+
+                            <h5 style="color:#123D32;">
+                                Montant total :
+                                @reservation.MontantTotal.ToString("N2") DH
+                            </h5>
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0 p-3">
+
+                            @if (reservation.Statut == "Confirmée")
+                            {
+                                <a asp-controller="Reservations"
+                                   asp-action="TelechargerPdf"
+                                   asp-route-id="@reservation.IdReservation"
+                                   class="btn w-100 mb-2"
+                                   style="background:#123D32;color:white;">
+
+                                    Télécharger le bon PDF
+
+                                </a>
+                            }
+
+                            @if (item.PeutAnnuler)
+                            {
+                                <form asp-controller="Reservations"
+                                      asp-action="Annuler"
+                                      asp-route-id="@reservation.IdReservation"
+                                      method="post"
+                                      onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger w-100">
+
+                                        Annuler la réservation
+
+                                    </button>
+
+                                </form>
+                            }
+
+                            @if (reservation.Statut == "En attente")
+                            {
+                                <p class="text-muted small mt-2 mb-0">
+                                    Votre réservation est en attente
+                                    de confirmation par l'hôtel.
+                                </p>
+                            }
+
+                            @if (reservation.Statut == "Annulée")
+                            {
+                                <p class="text-danger small mb-0">
+                                    Cette réservation a été annulée.
+                                </p>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+    <div class="text-center mt-5">
+
+        <a asp-controller="Chambres"
+           asp-action="Index"
+           class="btn px-4 py-2"
+           style="background:#123D32;color:white;">
+
+            Faire une nouvelle réservation
+
+        </a>
+
+    </div>
+
+</div>

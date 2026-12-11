@@ -1,0 +1,97 @@
+@page
+@model RegisterConfirmationModel
+
+@{
+    ViewData["Title"] = "Confirmation du compte";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow border-0"
+                 style="border-radius:18px; overflow:hidden;">
+
+                <div class="text-center text-white p-4"
+                     style="background:#123D32;">
+
+                    <h2>Confirmation du compte</h2>
+
+                    <p class="mb-0"
+                       style="color:#C6A66B;">
+
+                        Hotel Management
+
+                    </p>
+
+                </div>
+
+                <div class="card-body p-5 text-center"
+                     style="background:#F7F3EA;">
+
+                    <h3 style="color:#123D32;">
+                        Merci pour votre inscription !
+                    </h3>
+
+                    @if (TempData["MessageInscription"] != null)
+                    {
+                        <div class="alert alert-warning mt-4">
+
+                            @TempData["MessageInscription"]
+
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="mt-4">
+
+                            Veuillez consulter votre boîte e-mail
+                            pour confirmer votre compte.
+
+                        </p>
+                    }
+
+                    <p class="text-muted">
+
+                        Pensez également à vérifier
+                        vos courriers indésirables.
+
+                    </p>
+
+                    <a asp-page="./ResendEmailConfirmation"
+                       class="btn btn-outline-success w-100 mt-3">
+
+                        Renvoyer l'e-mail de confirmation
+
+                    </a>
+
+                    <a asp-page="./Login"
+                       asp-route-returnUrl="@Model.ReturnUrl"
+                       class="btn text-white w-100 mt-3"
+                       style="background:#123D32;">
+
+                        Se connecter
+
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index"
+                       class="d-block mt-4"
+                       style="color:#123D32;">
+
+                        Retour à l'accueil
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

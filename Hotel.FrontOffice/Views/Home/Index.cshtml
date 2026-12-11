@@ -1,0 +1,398 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<section class="hotel-hero">
+
+    <div class="hotel-hero-content">
+
+        <span class="hotel-subtitle">
+            BIENVENUE À HOTEL MANAGEMENT
+        </span>
+
+        <h1>
+            L'élégance au service<br />
+            de votre séjour
+        </h1>
+
+        <p>
+            Découvrez nos chambres et suites,
+            pensées pour vous offrir une expérience
+            alliant confort et sérénité.
+        </p>
+
+        <a asp-controller="Chambres"
+           asp-action="Index"
+           class="btn btn-hotel-gold btn-lg">
+
+            Réserver maintenant
+
+        </a>
+
+    </div>
+
+</section>
+
+<section class="hotel-search shadow-sm">
+
+    <h3>Préparez votre prochain séjour</h3>
+
+    <form asp-controller="Chambres"
+          asp-action="Index"
+          method="get">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Date d'arrivée
+                </label>
+
+                <input type="date"
+                       id="accueilArrivee"
+                       name="dateArrivee"
+                       class="form-control"
+                       value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       required />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Date de départ
+                </label>
+
+                <input type="date"
+                       id="accueilDepart"
+                       name="dateDepart"
+                       class="form-control"
+                       value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                       min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                       required />
+
+            </div>
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Nombre de personnes
+                </label>
+
+                <select name="nombrePersonnes"
+                        class="form-select">
+
+                    <option value="1">1 personne</option>
+                    <option value="2">2 personnes</option>
+                    <option value="3">3 personnes</option>
+                    <option value="4">4 personnes</option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button type="submit"
+                        class="btn btn-hotel-green w-100">
+
+                    Rechercher
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</section>
+
+<section class="hotel-section">
+
+    <div class="text-center mb-5">
+
+        <span class="hotel-subtitle">
+            NOS HÉBERGEMENTS
+        </span>
+
+        <h2 class="hotel-section-title">
+            Une chambre pour chaque séjour
+        </h2>
+
+        <p class="text-muted">
+            Choisissez l'espace qui correspond à vos besoins.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="hotel-room-card">
+
+                <img src="~/images/simple.jpg"
+                     alt="Chambre simple"
+                     loading="lazy" />
+
+                <div class="hotel-room-content">
+
+                    <h3>Chambre simple</h3>
+
+                    <p>
+                        Un espace confortable et chaleureux,
+                        idéal pour un séjour individuel.
+                    </p>
+
+                    <a asp-controller="Chambres"
+                       asp-action="Index"
+                       asp-route-type="Simple"
+                       class="btn btn-hotel-green">
+
+                        Découvrir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="hotel-room-card">
+
+                <img src="~/images/double.jpg"
+                     alt="Chambre double"
+                     loading="lazy" />
+
+                <div class="hotel-room-content">
+
+                    <h3>Chambre double</h3>
+
+                    <p>
+                        Profitez d'un espace élégant,
+                        idéal pour un séjour à deux.
+                    </p>
+
+                    <a asp-controller="Chambres"
+                       asp-action="Index"
+                       asp-route-type="Double"
+                       asp-route-nombrePersonnes="2"
+                       class="btn btn-hotel-green">
+
+                        Découvrir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="hotel-room-card">
+
+                <img src="~/images/suite.jpg"
+                     alt="Suite"
+                     loading="lazy" />
+
+                <div class="hotel-room-content">
+
+                    <h3>Suite</h3>
+
+                    <p>
+                        Découvrez un espace généreux
+                        pour un séjour exceptionnel.
+                    </p>
+
+                    <a asp-controller="Chambres"
+                       asp-action="Index"
+                       asp-route-type="Suite"
+                       class="btn btn-hotel-green">
+
+                        Découvrir
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="hotel-section hotel-services">
+
+    <div class="text-center mb-5">
+
+        <span class="hotel-subtitle">
+            VOTRE EXPÉRIENCE
+        </span>
+
+        <h2 class="hotel-section-title">
+            Réservez en toute simplicité
+        </h2>
+
+    </div>
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-3">
+
+            <div class="hotel-service">
+
+                <div class="hotel-service-number">01</div>
+
+                <h5>Réservation en ligne</h5>
+
+                <p>
+                    Réservez votre chambre directement
+                    depuis notre plateforme.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="hotel-service">
+
+                <div class="hotel-service-number">02</div>
+
+                <h5>Disponibilité</h5>
+
+                <p>
+                    Consultez les chambres disponibles
+                    selon vos dates de séjour.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="hotel-service">
+
+                <div class="hotel-service-number">03</div>
+
+                <h5>Confirmation par email</h5>
+
+                <p>
+                    Recevez les informations relatives
+                    à votre réservation.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="hotel-service">
+
+                <div class="hotel-service-number">04</div>
+
+                <h5>Bon de réservation</h5>
+
+                <p>
+                    Téléchargez votre bon PDF avec QR Code
+                    après confirmation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="hotel-cta text-center">
+
+    <h2>Votre prochain séjour commence ici</h2>
+
+    <p>
+        Trouvez la chambre idéale et préparez votre séjour.
+    </p>
+
+    <a asp-controller="Chambres"
+       asp-action="Index"
+       class="btn btn-hotel-gold btn-lg">
+
+        Voir les chambres disponibles
+
+    </a>
+
+</section>
+
+@section Scripts {
+
+    <script>
+
+        (() => {
+
+            const champArrivee =
+                document.getElementById("accueilArrivee");
+
+            const champDepart =
+                document.getElementById("accueilDepart");
+
+            function actualiserDepart() {
+
+                if (!(champArrivee instanceof HTMLInputElement)
+                    || !(champDepart instanceof HTMLInputElement))
+                    return;
+
+                if (!champArrivee.value)
+                    return;
+
+                const date =
+                    new Date(champArrivee.value + "T00:00:00Z");
+
+                if (Number.isNaN(date.getTime()))
+                    return;
+
+                date.setUTCDate(date.getUTCDate() + 1);
+
+                const minimum =
+                    date.toISOString().split("T")[0];
+
+                champDepart.min = minimum;
+
+                if (!champDepart.value
+                    || champDepart.value < minimum) {
+
+                    champDepart.value = minimum;
+
+                }
+
+            }
+
+            if (champArrivee instanceof HTMLInputElement) {
+
+                champArrivee.addEventListener(
+                    "change",
+                    actualiserDepart
+                );
+
+            }
+
+            actualiserDepart();
+
+        })();
+
+    </script>
+
+}

@@ -1,0 +1,109 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+
+                <h2 class="text-center mb-3">
+                    Connexion
+                </h2>
+
+                <p class="text-center text-muted mb-4">
+                    Connectez-vous pour accéder à votre espace client.
+                </p>
+
+                <hr />
+
+                <form id="account" method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger" role="alert">
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email"
+                               class="form-control"
+                               autocomplete="username"
+                               aria-required="true"
+                               placeholder="Adresse e-mail" />
+
+                        <label asp-for="Input.Email">
+                            Adresse e-mail
+                        </label>
+
+                        <span asp-validation-for="Input.Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               aria-required="true"
+                               placeholder="Mot de passe" />
+
+                        <label asp-for="Input.Password">
+                            Mot de passe
+                        </label>
+
+                        <span asp-validation-for="Input.Password"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="Input.RememberMe"
+                               class="form-check-input" />
+
+                        <label asp-for="Input.RememberMe"
+                               class="form-check-label">
+                            Se souvenir de moi
+                        </label>
+                    </div>
+
+                    <button id="login-submit"
+                            type="submit"
+                            class="w-100 btn btn-lg btn-primary">
+                        Se connecter
+                    </button>
+
+                    <div class="text-center mt-3">
+
+                        <p>
+                            <a id="forgot-password"
+                               asp-page="./ForgotPassword">
+                                Mot de passe oublié ?
+                            </a>
+                        </p>
+
+                        <p>
+                            Vous n'avez pas de compte ?
+                            <a asp-page="./Register"
+                               asp-route-returnUrl="@Model.ReturnUrl">
+                                S'inscrire
+                            </a>
+                        </p>
+
+                        <p>
+                            <a id="resend-confirmation"
+                               asp-page="./ResendEmailConfirmation">
+                                Renvoyer l'e-mail de confirmation
+                            </a>
+                        </p>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

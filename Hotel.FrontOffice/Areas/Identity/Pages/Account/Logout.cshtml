@@ -1,0 +1,39 @@
+@page
+@model Hotel.FrontOffice.Areas.Identity.Pages.Account.LogoutModel
+
+@{
+    ViewData["Title"] = "Déconnexion";
+}
+
+<div class="container py-5 text-center">
+
+    <h2 style="color:#123D32;">
+        Déconnexion
+    </h2>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Voulez-vous vraiment vous déconnecter ?</p>
+
+        <form method="post">
+            <button type="submit"
+                    class="btn"
+                    style="background:#123D32;color:white;">
+                Se déconnecter
+            </button>
+        </form>
+    }
+    else
+    {
+        <p>Vous êtes déconnecté.</p>
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Index"
+           class="btn"
+           style="background:#123D32;color:white;">
+            Retour à l'accueil
+        </a>
+    }
+
+</div>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Hotel.BackOffice/Hotel.BackOffice.csproj" Id="452a1a62-2c77-4c06-9248-2cd007fb87e3" />
+  <Project Path="Hotel.FrontOffice/Hotel.FrontOffice.csproj" />
+</Solution>

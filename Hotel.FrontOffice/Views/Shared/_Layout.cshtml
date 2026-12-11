@@ -1,0 +1,225 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Hotel Management</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/Hotel.FrontOffice.styles.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark hotel-navbar">
+
+            <div class="container">
+
+                <a class="navbar-brand hotel-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    HOTEL MANAGEMENT
+
+                    <small>CONFORT & ÉLÉGANCE</small>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarHotel"
+                        aria-controls="navbarHotel"
+                        aria-expanded="false"
+                        aria-label="Afficher le menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="navbar-collapse collapse"
+                     id="navbarHotel">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(string.IsNullOrEmpty(area) && controller == "Home" && action == "Index" ? "hotel-active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                Accueil
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(string.IsNullOrEmpty(area) && controller == "Chambres" ? "hotel-active" : "")"
+                               asp-area=""
+                               asp-controller="Chambres"
+                               asp-action="Index">
+
+                                Nos chambres
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(string.IsNullOrEmpty(area) && controller == "Reservations" ? "hotel-active" : "")"
+                               asp-area=""
+                               asp-controller="Reservations"
+                               asp-action="Index">
+
+                                Mes réservations
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(string.IsNullOrEmpty(area) && controller == "Home" && action == "Contact" ? "hotel-active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Contact">
+
+                                Contact
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main role="main"
+          class="hotel-main container py-4">
+
+        @RenderBody()
+
+    </main>
+
+    <footer class="hotel-footer">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-md-5">
+
+                    <h4>HOTEL MANAGEMENT</h4>
+
+                    <p>
+                        Découvrez un espace où le confort,
+                        l'élégance et la qualité de service
+                        se rencontrent.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <h5>Navigation</h5>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+                        Accueil
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Chambres"
+                       asp-action="Index">
+                        Nos chambres
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Reservations"
+                       asp-action="Index">
+                        Mes réservations
+                    </a>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Informations</h5>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Contact">
+                        Nous contacter
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+                        Confidentialité
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="text-center">
+
+                &copy; @DateTime.Now.Year - Hotel Management
+                - Tous droits réservés.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

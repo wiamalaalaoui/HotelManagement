@@ -1,0 +1,215 @@
+@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow border-0"
+                 style="border-radius:18px;
+                overflow:hidden;">
+
+                <div class="text-center text-white p-4"
+                     style="background:#123D32;">
+
+                    <h2 class="mb-2">
+                        Créer un compte
+                    </h2>
+
+                    <p class="mb-0"
+                       style="color:#C6A66B;">
+
+                        Bienvenue dans notre hôtel
+
+                    </p>
+
+                </div>
+
+                <div class="card-body p-4 p-md-5"
+                     style="background:#F7F3EA;">
+
+                    <p class="text-center text-muted mb-4">
+
+                        Inscrivez-vous pour réserver votre séjour.
+
+                    </p>
+
+                    <form id="registerForm"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"
+                             role="alert">
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="form-floating mb-3">
+
+                                    <input asp-for="Input.Nom"
+                                           class="form-control"
+                                           autocomplete="family-name"
+                                           placeholder="Nom" />
+
+                                    <label asp-for="Input.Nom">
+                                        Nom
+                                    </label>
+
+                                    <span asp-validation-for="Input.Nom"
+                                          class="text-danger">
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="form-floating mb-3">
+
+                                    <input asp-for="Input.Prenom"
+                                           class="form-control"
+                                           autocomplete="given-name"
+                                           placeholder="Prénom" />
+
+                                    <label asp-for="Input.Prenom">
+                                        Prénom
+                                    </label>
+
+                                    <span asp-validation-for="Input.Prenom"
+                                          class="text-danger">
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-floating mb-3">
+
+                            <input asp-for="Input.Telephone"
+                                   class="form-control"
+                                   type="tel"
+                                   autocomplete="tel"
+                                   placeholder="Téléphone" />
+
+                            <label asp-for="Input.Telephone">
+                                Numéro de téléphone
+                            </label>
+
+                            <span asp-validation-for="Input.Telephone"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="form-floating mb-3">
+
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   placeholder="Email" />
+
+                            <label asp-for="Input.Email">
+                                Adresse e-mail
+                            </label>
+
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="form-floating mb-3">
+
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   placeholder="Mot de passe" />
+
+                            <label asp-for="Input.Password">
+                                Mot de passe
+                            </label>
+
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="form-floating mb-3">
+
+                            <input asp-for="Input.ConfirmPassword"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   placeholder="Confirmer le mot de passe" />
+
+                            <label asp-for="Input.ConfirmPassword">
+                                Confirmer le mot de passe
+                            </label>
+
+                            <span asp-validation-for="Input.ConfirmPassword"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <p class="small text-muted">
+
+                            Le mot de passe doit contenir au moins
+                            6 caractères, une majuscule, une minuscule,
+                            un chiffre et un caractère spécial,
+                            selon les règles Identity par défaut.
+
+                        </p>
+
+                        <button id="registerSubmit"
+                                type="submit"
+                                class="w-100 btn btn-lg text-white"
+                                style="background:#123D32;
+                            border-radius:8px;">
+
+                            S'inscrire
+
+                        </button>
+
+                        <p class="text-center mt-4 mb-0">
+
+                            Vous avez déjà un compte ?
+
+                            <a asp-page="./Login"
+                               asp-route-returnUrl="@Model.ReturnUrl"
+                               style="color:#123D32;
+                                font-weight:bold;">
+
+                                Se connecter
+
+                            </a>
+
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

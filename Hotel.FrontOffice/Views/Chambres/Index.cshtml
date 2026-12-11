@@ -1,0 +1,526 @@
+﻿@model Hotel.FrontOffice.Models.PaginatedList<Hotel.FrontOffice.Models.Chambre>
+
+@{
+    ViewData["Title"] = "Nos chambres";
+
+    var types = ViewBag.Types as List<string>
+        ?? new List<string>();
+
+    var prixMax = ViewBag.PrixMax is decimal prix
+        ? prix.ToString(System.Globalization.CultureInfo.InvariantCulture)
+        : "";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold"
+            style="color:#123D32;">
+            Nos chambres
+        </h1>
+
+        <p class="text-muted">
+            Découvrez nos chambres et trouvez
+            celle qui correspond à votre séjour.
+        </p>
+
+        <div class="mx-auto"
+             style="width:80px;
+            height:4px;
+            background:#C6A66B;">
+        </div>
+
+    </div>
+
+    <!-- FORMULAIRE DE RECHERCHE -->
+
+    <div class="card border-0 shadow-sm mb-5"
+         style="background:#F7F3EA;
+        border-radius:16px;">
+
+        <div class="card-body p-4">
+
+            <h4 class="mb-4"
+                style="color:#123D32;">
+                Rechercher une chambre
+            </h4>
+
+            <form asp-controller="Chambres"
+                  asp-action="Index"
+                  method="get">
+
+                <input type="hidden"
+                       name="page"
+                       value="1" />
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label"
+                               for="dateArrivee">
+                            Date d'arrivée
+                        </label>
+
+                        <input type="date"
+                               name="dateArrivee"
+                               id="dateArrivee"
+                               value="@ViewBag.DateArrivee"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label"
+                               for="dateDepart">
+                            Date de départ
+                        </label>
+
+                        <input type="date"
+                               name="dateDepart"
+                               id="dateDepart"
+                               value="@ViewBag.DateDepart"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Nombre de personnes
+                        </label>
+
+                        <input type="number"
+                               name="nombrePersonnes"
+                               value="@ViewBag.NombrePersonnes"
+                               min="1"
+                               max="4"
+                               class="form-control"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Type de chambre
+                        </label>
+
+                        <select name="type"
+                                class="form-select">
+
+                            <option value="">
+                                Tous les types
+                            </option>
+
+                            @foreach (var type in types)
+                            {
+                                <option value="@type"
+                                        selected="@(ViewBag.TypeSelectionne == type)">
+                                    @type
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Budget moyen maximum / nuit (DH)
+                        </label>
+
+                        <input type="number"
+                               name="prixMax"
+                               min="0"
+                               step="0.01"
+                               value="@prixMax"
+                               placeholder="Exemple : 800"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Trier par
+                        </label>
+
+                        <select name="tri"
+                                class="form-select">
+
+                            <option value="prix-asc"
+                                    selected="@(ViewBag.Tri == "prix-asc")">
+                                Prix croissant
+                            </option>
+
+                            <option value="prix-desc"
+                                    selected="@(ViewBag.Tri == "prix-desc")">
+                                Prix décroissant
+                            </option>
+
+                            <option value="capacite"
+                                    selected="@(ViewBag.Tri == "capacite")">
+                                Capacité
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12 mt-4">
+
+                        <button type="submit"
+                                class="btn text-white px-4"
+                                style="background:#123D32;">
+
+                            Rechercher
+
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary px-4">
+
+                            Réinitialiser
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MESSAGE D'ERREUR -->
+    @if (ViewBag.Erreur != null)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.Erreur
+        </div>
+    }
+
+    <!-- NOMBRE TOTAL DE RESULTATS -->
+
+    <div class="d-flex justify-content-between
+        align-items-center flex-wrap mb-4">
+
+        <h5 style="color:#123D32;">
+
+            @Model.TotalCount chambre(s) disponible(s)
+
+        </h5>
+
+        @if (Model.TotalCount > 0)
+        {
+            <span class="text-muted">
+
+                Page @Model.PageIndex sur @Model.TotalPages
+
+            </span>
+        }
+
+    </div>
+
+    <!-- AUCUN RESULTAT -->
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center p-4">
+
+            Aucune chambre ne correspond à votre recherche.
+            Veuillez modifier vos critères.
+
+        </div>
+    }
+
+    <!-- LISTE DES CHAMBRES -->
+
+    <div class="row g-4">
+
+        @foreach (var chambre in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100 shadow-sm border-0"
+                     style="border-radius:16px;
+                    overflow:hidden;">
+
+                    <img src="@(string.IsNullOrWhiteSpace(chambre.ImageUrl)
+                                ? "/images/simple.jpg"
+                                : chambre.ImageUrl)"
+                         class="card-img-top"
+                         alt="@chambre.TypeChambre"
+                         style="height:240px;
+                    object-fit:cover;" />
+
+                    <div class="card-body p-4">
+
+                        <span class="badge mb-3"
+                              style="background:#123D32;">
+
+                            Disponible
+
+                        </span>
+
+                        <h4 style="color:#123D32;">
+
+                            Chambre @chambre.TypeChambre
+
+                        </h4>
+
+                        <p class="text-muted">
+
+                            Chambre n° @chambre.Numero
+
+                        </p>
+
+                        <p>@chambre.Description</p>
+
+                        <hr />
+
+                        <p>
+
+                            <strong>Capacité :</strong>
+
+                            @chambre.Capacite personne(s)
+
+                        </p>
+
+                        <p>
+
+                            <strong>Étage :</strong>
+
+                            @chambre.Etage
+
+                        </p>
+
+                        <div class="mt-4">
+
+                            <h3 style="color:#123D32;">
+
+                                @chambre.PrixParNuit.ToString("N2") DH
+
+                            </h3>
+
+                            <small class="text-muted">
+
+                                Prix moyen par nuit pour
+                                la période sélectionnée
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0 p-4">
+
+                        <a asp-controller="Reservations"
+                           asp-action="Create"
+                           asp-route-id="@chambre.IdChambre"
+                           asp-route-dateArrivee="@ViewBag.DateArrivee"
+                           asp-route-dateDepart="@ViewBag.DateDepart"
+                           asp-route-nombrePersonnes="@ViewBag.NombrePersonnes"
+                           class="btn w-100 fw-bold"
+                           style="background:#C6A66B;
+                            color:#123D32;">
+
+                            Réserver maintenant
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- PAGINATION -->
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-5"
+             aria-label="Pagination des chambres">
+
+            <ul class="pagination justify-content-center
+                flex-wrap gap-2">
+
+                <!-- PAGE PRECEDENTE -->
+                @if (Model.HasPreviousPage)
+                {
+                    <li class="page-item">
+
+                        <a asp-action="Index"
+                           asp-route-page="@(Model.PageIndex - 1)"
+                           asp-route-dateArrivee="@ViewBag.DateArrivee"
+                           asp-route-dateDepart="@ViewBag.DateDepart"
+                           asp-route-nombrePersonnes="@ViewBag.NombrePersonnes"
+                           asp-route-type="@ViewBag.TypeSelectionne"
+                           asp-route-prixMax="@prixMax"
+                           asp-route-tri="@ViewBag.Tri"
+                           class="page-link rounded"
+                           style="color:#123D32;">
+
+                            Précédent
+
+                        </a>
+
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+
+                        <span class="page-link rounded">
+                            Précédent
+                        </span>
+
+                    </li>
+                }
+
+                <!-- NUMEROS DES PAGES -->
+                @for (int i = Math.Max(1, Model.PageIndex - 2);
+                                      i <= Math.Min(Model.TotalPages, Model.PageIndex + 2);
+                                      i++)
+                {
+                    <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+
+                        @if (i == Model.PageIndex)
+                        {
+                            <span class="page-link rounded"
+                                  aria-current="page"
+                                  style="background:#123D32;
+                                border-color:#123D32;
+                                color:white;">
+
+                                @i
+
+                            </span>
+                        }
+                        else
+                        {
+                            <a asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-dateArrivee="@ViewBag.DateArrivee"
+                               asp-route-dateDepart="@ViewBag.DateDepart"
+                               asp-route-nombrePersonnes="@ViewBag.NombrePersonnes"
+                               asp-route-type="@ViewBag.TypeSelectionne"
+                               asp-route-prixMax="@prixMax"
+                               asp-route-tri="@ViewBag.Tri"
+                               class="page-link rounded"
+                               style="color:#123D32;">
+
+                                @i
+
+                            </a>
+                        }
+
+                    </li>
+                }
+
+                <!-- PAGE SUIVANTE -->
+                @if (Model.HasNextPage)
+                {
+                    <li class="page-item">
+
+                        <a asp-action="Index"
+                           asp-route-page="@(Model.PageIndex + 1)"
+                           asp-route-dateArrivee="@ViewBag.DateArrivee"
+                           asp-route-dateDepart="@ViewBag.DateDepart"
+                           asp-route-nombrePersonnes="@ViewBag.NombrePersonnes"
+                           asp-route-type="@ViewBag.TypeSelectionne"
+                           asp-route-prixMax="@prixMax"
+                           asp-route-tri="@ViewBag.Tri"
+                           class="page-link rounded"
+                           style="color:#123D32;">
+
+                            Suivant
+
+                        </a>
+
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+
+                        <span class="page-link rounded">
+                            Suivant
+                        </span>
+
+                    </li>
+                }
+
+            </ul>
+
+        </nav>
+    }
+
+</div>
+
+@section Scripts
+{
+    <script>
+        (function () {
+
+            const champArrivee =
+                document.getElementById("dateArrivee");
+
+            const champDepart =
+                document.getElementById("dateDepart");
+
+            function actualiserDateDepart() {
+
+                if (!(champArrivee instanceof HTMLInputElement) ||
+                    !(champDepart instanceof HTMLInputElement)) {
+                    return;
+                }
+
+                if (!champArrivee.value) {
+                    return;
+                }
+
+                const date = new Date(
+                    champArrivee.value + "T00:00:00Z");
+
+                if (Number.isNaN(date.getTime())) {
+                    return;
+                }
+
+                date.setUTCDate(date.getUTCDate() + 1);
+
+                const minimum =
+                    date.toISOString().split("T")[0];
+
+                champDepart.min = minimum;
+
+                if (!champDepart.value ||
+                    champDepart.value < minimum) {
+
+                    champDepart.value = minimum;
+                }
+            }
+
+            if (champArrivee instanceof HTMLInputElement) {
+
+                champArrivee.addEventListener(
+                    "change",
+                    actualiserDateDepart);
+
+                actualiserDateDepart();
+            }
+
+        })();
+    </script>
+}

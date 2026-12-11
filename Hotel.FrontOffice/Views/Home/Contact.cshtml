@@ -1,0 +1,217 @@
+﻿@{
+    ViewData["Title"] = "Contact";
+}
+
+<section class="hotel-contact-header">
+
+    <span class="hotel-subtitle">
+        HOTEL MANAGEMENT
+    </span>
+
+    <h1>Comment pouvons-nous vous aider ?</h1>
+
+    <p>
+        Retrouvez les informations utiles
+        pour préparer votre prochain séjour.
+    </p>
+
+</section>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-4">
+
+        <div class="hotel-contact-card">
+
+            <h3>Réservations</h3>
+
+            <p>
+                Consultez les disponibilités,
+                choisissez votre chambre et effectuez
+                votre réservation en ligne.
+            </p>
+
+            <a asp-controller="Chambres"
+               asp-action="Index"
+               class="btn btn-hotel-green">
+
+                Voir les chambres
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="hotel-contact-card">
+
+            <h3>Service client</h3>
+
+            <p>
+                Retrouvez vos réservations,
+                consultez leur statut et téléchargez
+                vos bons de réservation depuis votre espace.
+            </p>
+
+            <a asp-controller="Reservations"
+               asp-action="Index"
+               class="btn btn-hotel-green">
+
+                Mon espace
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="hotel-contact-card">
+
+            <h3>Informations</h3>
+
+            <p>
+                Hotel Management
+            </p>
+
+            <p>
+                Notre plateforme vous accompagne
+                dans la préparation et la gestion
+                de votre séjour.
+            </p>
+
+            <p>
+                Les coordonnées de l'établissement
+                seront communiquées prochainement.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<section class="hotel-section">
+
+    <div class="text-center mb-4">
+
+        <span class="hotel-subtitle">
+            INFORMATIONS UTILES
+        </span>
+
+        <h2 class="hotel-section-title">
+            Questions fréquentes
+        </h2>
+
+    </div>
+
+    <div class="accordion"
+         id="questionsHotel">
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#question1"
+                        aria-expanded="true"
+                        aria-controls="question1">
+
+                    Comment réserver une chambre ?
+
+                </button>
+
+            </h2>
+
+            <div id="question1"
+                 class="accordion-collapse collapse show"
+                 data-bs-parent="#questionsHotel">
+
+                <div class="accordion-body">
+
+                    Consultez la rubrique Nos chambres,
+                    sélectionnez vos dates de séjour,
+                    connectez-vous à votre compte et
+                    confirmez votre demande de réservation.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#question2"
+                        aria-expanded="false"
+                        aria-controls="question2">
+
+                    Comment télécharger mon bon de réservation ?
+
+                </button>
+
+            </h2>
+
+            <div id="question2"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#questionsHotel">
+
+                <div class="accordion-body">
+
+                    Une fois votre réservation confirmée,
+                    accédez à la rubrique Mes réservations
+                    pour télécharger votre bon PDF avec QR Code.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#question3"
+                        aria-expanded="false"
+                        aria-controls="question3">
+
+                    Puis-je annuler ma réservation ?
+
+                </button>
+
+            </h2>
+
+            <div id="question3"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#questionsHotel">
+
+                <div class="accordion-body">
+
+                    Vous pouvez annuler une réservation
+                    en attente depuis votre espace client,
+                    si elle respecte les conditions d'annulation
+                    et qu'aucun paiement n'a été enregistré.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

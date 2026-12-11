@@ -1,0 +1,320 @@
+﻿@model Hotel.FrontOffice.Models.Reservation
+
+@{
+    ViewData["Title"] = "Réserver une chambre";
+}
+
+<div class="container py-5">
+
+    <h1 class="text-center fw-bold mb-5"
+        style="color:#123D32;">
+        Réserver une chambre
+    </h1>
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- INFORMATIONS CHAMBRE -->
+
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm"
+                 style="border-radius:15px;
+                overflow:hidden;">
+
+                <img src="@(ViewBag.ImageUrl ?? "/images/simple.jpg")"
+                     class="card-img-top"
+                     alt="Chambre"
+                     style="height:280px;
+                object-fit:cover;" />
+
+                <div class="card-body p-4">
+
+                    <h3 style="color:#123D32;">
+                        Chambre @ViewBag.TypeChambre
+                    </h3>
+
+                    <p>
+                        Numéro : @ViewBag.NumeroChambre
+                    </p>
+
+                    <p>
+                        Capacité : @ViewBag.Capacite personne(s)
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORMULAIRE -->
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm p-4"
+                 style="border-radius:15px;">
+
+                <form asp-action="Create" method="post">
+
+                    <div asp-validation-summary="All"
+                         class="text-danger mb-3">
+                    </div>
+
+                    <input asp-for="IdChambre"
+                           type="hidden" />
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Date d'arrivée
+                        </label>
+
+                        <input asp-for="DateArrivee"
+                               type="date"
+                               class="form-control"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Date de départ
+                        </label>
+
+                        <input asp-for="DateDepart"
+                               type="date"
+                               class="form-control"
+                               min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            Nombre de personnes
+                        </label>
+
+                        <input asp-for="NombrePersonnes"
+                               type="number"
+                               min="1"
+                               max="@ViewBag.Capacite"
+                               class="form-control" />
+
+                    </div>
+
+                    <!-- RESUME -->
+
+                    <div class="p-4 mb-4"
+                         style="background:#F7F3EA;
+                        border-radius:10px;">
+
+                        <h5 style="color:#123D32;">
+                            Résumé de votre séjour
+                        </h5>
+
+                        <hr />
+
+                        <p>
+                            Prix moyen par nuit :
+                            <strong id="prixMoyen">—</strong>
+                        </p>
+
+                        <p>
+                            Nombre de nuits :
+                            <strong id="nombreNuits">—</strong>
+                        </p>
+
+                        <hr />
+
+                        <h3 style="color:#123D32;">
+
+                            Total :
+
+                            <span id="montantTotal">—</span>
+
+                        </h3>
+
+                        <p id="messageDisponibilite"
+                           class="mt-3 mb-0">
+                        </p>
+
+                    </div>
+
+                    <button type="submit"
+                            id="btnConfirmer"
+                            disabled
+                            class="btn text-white w-100 py-3"
+                            style="background:#123D32;">
+
+                        Confirmer ma réservation
+
+                    </button>
+
+                    <a asp-controller="Chambres"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary
+                        w-100 mt-3">
+
+                        Retour aux chambres
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const arrivee =
+            document.getElementById("DateArrivee");
+
+        const depart =
+            document.getElementById("DateDepart");
+
+        const personnes =
+            document.getElementById("NombrePersonnes");
+
+        const idChambre =
+            document.getElementById("IdChambre").value;
+
+        const bouton =
+            document.getElementById("btnConfirmer");
+
+        const message =
+            document.getElementById("messageDisponibilite");
+
+        let requete = 0;
+
+        function afficherMontant(montant) {
+
+            return Number(montant).toLocaleString(
+                "fr-FR",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            ) + " DH";
+        }
+
+        async function calculerPrix() {
+
+            const numeroRequete = ++requete;
+
+            bouton.disabled = true;
+
+            document.getElementById("prixMoyen")
+                .textContent = "—";
+
+            document.getElementById("nombreNuits")
+                .textContent = "—";
+
+            document.getElementById("montantTotal")
+                .textContent = "—";
+
+            message.textContent =
+                "Vérification de la disponibilité...";
+
+            message.className = "text-muted";
+
+            if (!arrivee.value ||
+                !depart.value ||
+                depart.value <= arrivee.value ||
+                !personnes.checkValidity()) {
+
+                message.textContent =
+                    "Veuillez vérifier les dates et la capacité.";
+
+                message.className = "text-danger";
+
+                return;
+            }
+
+            try {
+
+                const parametres = new URLSearchParams({
+
+                    idChambre: idChambre,
+
+                    dateArrivee: arrivee.value,
+
+                    dateDepart: depart.value,
+
+                    nombrePersonnes: personnes.value
+                });
+
+                const url =
+                    '@Url.Action("CalculerPrix", "Reservations")'
+                    + "?" + parametres.toString();
+
+                const response = await fetch(url);
+
+                if (!response.ok)
+                    throw new Error("Erreur de calcul");
+
+                const data = await response.json();
+
+                if (numeroRequete !== requete)
+                    return;
+
+                if (!data.disponible) {
+
+                    message.textContent = data.message;
+
+                    message.className =
+                        "text-danger fw-bold";
+
+                    return;
+                }
+
+                document.getElementById("prixMoyen")
+                    .textContent =
+                    afficherMontant(data.prixMoyen);
+
+                document.getElementById("nombreNuits")
+                    .textContent = data.nombreNuits;
+
+                document.getElementById("montantTotal")
+                    .textContent =
+                    afficherMontant(data.montantTotal);
+
+                message.textContent =
+                    "Chambre disponible pour votre séjour.";
+
+                message.className =
+                    "text-success fw-bold";
+
+                bouton.disabled = false;
+
+            } catch (error) {
+
+                if (numeroRequete !== requete)
+                    return;
+
+                message.textContent =
+                    "Impossible de vérifier la disponibilité.";
+
+                message.className = "text-danger";
+            }
+        }
+
+        arrivee.addEventListener("change", calculerPrix);
+
+        depart.addEventListener("change", calculerPrix);
+
+        personnes.addEventListener("input", calculerPrix);
+
+        calculerPrix();
+
+    </script>
+}
